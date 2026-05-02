@@ -7,7 +7,8 @@ import { Route, Switch, useHistory, withRouter } from "react-router-dom";
 import SharePage from "../SharePage/SharePage";
 import style from "./App.module.css";
 import ToggleDarkMode from "../ToggleDarkMode/ToggleDarkMode";
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
+import AppToastContainer from "../AppToastContainer/AppToastContainer";
 
 // Dark mode custom
 import useDarkMode from 'use-dark-mode';
@@ -57,21 +58,7 @@ const App = () => {
       <Switch>
         <Route exact path="/">
           <Typing handleInputChange={handleInputChange} onSubmit={onSubmit} />
-          <ToastContainer 
-          toastStyle={{
-           
-            paddingLeft:'5rem'
-          }}
-          position="bottom-center"
-          autoClose={1000}
-          hideProgressBar={true}
-          newestOnTop={false}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-          />
+          <AppToastContainer paddingLeft="5rem" />
         </Route>
         <Route exact path="/:id">
           <SharePage />

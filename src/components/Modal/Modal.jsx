@@ -1,9 +1,9 @@
 import React from "react";
 import "./Modal.css";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import Button from '../Button/Button';
+import AppToastContainer from "../AppToastContainer/AppToastContainer";
 const MODAL_STYLES = {
   position: "fixed",
   // display: 'flex',
@@ -40,20 +40,7 @@ export default function Modal({ id, open, children, onClose }) {
   const notify = () => toast("Link Copied📋");
   return (
     <>
-      <ToastContainer
-      toastStyle={{
-        color: 'black',
-        paddingLeft:'6rem'
-      }}
-        position="bottom-center"
-        autoClose={1000}
-        hideProgressBar={true}
-        newestOnTop={true}
-        closeOnClick
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-      />
+      <AppToastContainer color="black" paddingLeft="6rem" newestOnTop />
       <div style={OVERLAY_STYLES} />
       <div style={MODAL_STYLES}>
         <div className="modalTitle">

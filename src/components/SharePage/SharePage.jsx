@@ -5,10 +5,10 @@ import Modal from '../Modal/Modal'
 import axios from "axios";
 import copy from "copy-to-clipboard";
 import style from "./SharePage.module.css";
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import xss from 'xss';
-import 'react-toastify/dist/ReactToastify.css';
 import 'highlight.js/styles/atom-one-light.css';
+import AppToastContainer from "../AppToastContainer/AppToastContainer";
 
 const SharePage = () => {
   const {id} = useParams();
@@ -63,21 +63,7 @@ const SharePage = () => {
     <Button name="Copy" onClick={notify} />
 
 
-<ToastContainer
-toastStyle={{
-  color: 'black',
-  paddingLeft:'3rem'
-}}
-position="bottom-center"
-autoClose={1000}
-hideProgressBar={true}
-newestOnTop={false}
-closeOnClick
-rtl={false}
-pauseOnFocusLoss
-draggable
-pauseOnHover
-/>
+<AppToastContainer color="black" paddingLeft="3rem" />
     </div>
     <Modal id={id} open={isOpen} onClose={() => setIsOpen(false)}/> 
     </div>
