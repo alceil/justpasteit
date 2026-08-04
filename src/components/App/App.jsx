@@ -7,6 +7,8 @@ import { Route, Switch, useHistory, withRouter } from "react-router-dom";
 import SharePage from "../SharePage/SharePage";
 import style from "./App.module.css";
 import ToggleDarkMode from "../ToggleDarkMode/ToggleDarkMode";
+import copy from "copy-to-clipboard";
+import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer, toast } from 'react-toastify';
 
 // Dark mode custom
@@ -40,8 +42,10 @@ const App = () => {
         .post("https://justpasteitapi.herokuapp.com/add", { content: shareText })
         .then((response) => {
           let id = response.data["_id"];
+          let url = window.location.origin + "/" + id;
+          copy(url);
+          toast.success("Link Copied Successfully 📋");
           history.push("/" + id);
-
           console.log(id);
         })
         .catch((error) => {
